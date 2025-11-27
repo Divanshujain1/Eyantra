@@ -9,54 +9,63 @@ All colors MUST be HSL.
 @layer base {
   :root {
     --background: 0 0% 100%;
-    --foreground: 215 25% 15%;
+    --foreground: 215 25% 12%;
 
     --card: 0 0% 100%;
-    --card-foreground: 215 25% 15%;
+    --card-foreground: 215 25% 12%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 215 25% 15%;
+    --popover-foreground: 215 25% 12%;
 
-    --primary: 142 70% 45%;
+    --primary: 142 76% 42%;
     --primary-foreground: 0 0% 100%;
+    --primary-light: 142 76% 92%;
 
-    --secondary: 195 85% 50%;
+    --secondary: 195 95% 52%;
     --secondary-foreground: 0 0% 100%;
+    --secondary-light: 195 95% 92%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215 16% 47%;
+    --muted: 210 40% 97%;
+    --muted-foreground: 215 16% 48%;
 
-    --accent: 32 95% 55%;
+    --accent: 32 98% 56%;
     --accent-foreground: 0 0% 100%;
+    --accent-light: 32 98% 92%;
 
     --destructive: 0 84% 60%;
     --destructive-foreground: 0 0% 100%;
 
-    --border: 214 32% 91%;
-    --input: 214 32% 91%;
-    --ring: 142 70% 45%;
+    --border: 214 32% 92%;
+    --input: 214 32% 94%;
+    --ring: 142 76% 42%;
 
-    --success: 142 76% 36%;
+    --success: 142 80% 38%;
     --success-foreground: 0 0% 100%;
+    --success-light: 142 80% 92%;
 
-    --warning: 32 95% 55%;
+    --warning: 32 98% 56%;
     --warning-foreground: 0 0% 100%;
+    --warning-light: 32 98% 92%;
 
-    --chart-1: 142 70% 45%;
-    --chart-2: 195 85% 50%;
-    --chart-3: 32 95% 55%;
+    --chart-1: 142 76% 42%;
+    --chart-2: 195 95% 52%;
+    --chart-3: 32 98% 56%;
     --chart-4: 271 91% 65%;
-    --chart-5: 142 76% 36%;
+    --chart-5: 142 80% 38%;
 
-    --gradient-primary: linear-gradient(135deg, hsl(142 70% 45%) 0%, hsl(142 76% 36%) 100%);
-    --gradient-secondary: linear-gradient(135deg, hsl(195 85% 50%) 0%, hsl(195 85% 40%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(142 70% 45%) 0%, hsl(195 85% 50%) 100%);
-    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.9) 0%, hsl(0 0% 100% / 0.7) 100%);
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 42%) 0%, hsl(142 80% 35%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(195 95% 52%) 0%, hsl(195 95% 42%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 42%) 0%, hsl(195 95% 52%) 50%, hsl(142 80% 38%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.95) 0%, hsl(0 0% 100% / 0.85) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(142 76% 92% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 100% 0%, hsl(195 95% 92% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(142 76% 92% / 0.2) 0px, transparent 50%);
 
-    --shadow-glow: 0 10px 40px -10px hsl(142 70% 45% / 0.3);
-    --shadow-card: 0 4px 20px -2px hsl(215 25% 15% / 0.08);
+    --shadow-glow: 0 12px 48px -12px hsl(142 76% 42% / 0.35);
+    --shadow-card: 0 2px 24px -4px hsl(215 25% 12% / 0.06);
+    --shadow-elevated: 0 8px 32px -8px hsl(215 25% 12% / 0.12);
 
-    --radius: 0.75rem;
+    --radius: 0.875rem;
   }
 
   .dark {
@@ -102,27 +111,37 @@ All colors MUST be HSL.
   }
 
   body {
-    @apply bg-background text-foreground;
+    @apply bg-background text-foreground font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
   }
 }
 
 @layer utilities {
   .animate-fade-in {
-    animation: fade-in 0.6s ease-out;
+    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .animate-slide-up {
-    animation: slide-up 0.6s ease-out;
+    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   .animate-scale-in {
-    animation: scale-in 0.4s ease-out;
+    animation: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
   }
 
   .glass-effect {
-    background: rgba(255, 255, 255, 0.9);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
   }
 
   .gradient-primary {
@@ -133,10 +152,19 @@ All colors MUST be HSL.
     background: var(--gradient-hero);
   }
 
+  .gradient-mesh {
+    background: var(--gradient-mesh);
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: var(--gradient-primary);
+  }
+
   @keyframes fade-in {
     from {
       opacity: 0;
-      transform: translateY(20px);
+      transform: translateY(24px);
     }
     to {
       opacity: 1;
@@ -147,7 +175,7 @@ All colors MUST be HSL.
   @keyframes slide-up {
     from {
       opacity: 0;
-      transform: translateY(40px);
+      transform: translateY(48px);
     }
     to {
       opacity: 1;
@@ -158,11 +186,40 @@ All colors MUST be HSL.
   @keyframes scale-in {
     from {
       opacity: 0;
-      transform: scale(0.95);
+      transform: scale(0.92);
     }
     to {
       opacity: 1;
       transform: scale(1);
     }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .shimmer {
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 1000px 100%;
   }
 }

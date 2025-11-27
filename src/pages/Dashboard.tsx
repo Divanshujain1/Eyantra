@@ -76,43 +76,43 @@ const Dashboard = () => {
 
         {/* Quick Stats */}
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8 animate-slide-up">
-          <Card className="border-2 hover:border-primary/50 transition-colors">
+          <Card className="group border-2 hover:border-primary/60 transition-all duration-300 hover:shadow-card bg-gradient-to-br from-card to-primary-light/10">
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-muted-foreground">Total Scanned</span>
-                <TrendingUp className="w-4 h-4 text-primary" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm text-muted-foreground font-semibold uppercase tracking-wide">Total Scanned</span>
+                <TrendingUp className="w-5 h-5 text-primary group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl font-bold">{stats.totalScanned}</div>
+              <div className="text-3xl font-bold tracking-tight">{stats.totalScanned}</div>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-success/50 transition-colors">
+          <Card className="group border-2 hover:border-success/60 transition-all duration-300 hover:shadow-card bg-gradient-to-br from-card to-success-light/10">
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-muted-foreground">Good Produce</span>
-                <CheckCircle2 className="w-4 h-4 text-success" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm text-muted-foreground font-semibold uppercase tracking-wide">Good Produce</span>
+                <CheckCircle2 className="w-5 h-5 text-success group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl font-bold text-success">{stats.goodProduce}</div>
+              <div className="text-3xl font-bold text-success tracking-tight">{stats.goodProduce}</div>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-destructive/50 transition-colors">
+          <Card className="group border-2 hover:border-destructive/60 transition-all duration-300 hover:shadow-card bg-gradient-to-br from-card to-destructive/10">
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-muted-foreground">Rejected</span>
-                <AlertTriangle className="w-4 h-4 text-destructive" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm text-muted-foreground font-semibold uppercase tracking-wide">Rejected</span>
+                <AlertTriangle className="w-5 h-5 text-destructive group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl font-bold text-destructive">{stats.rejected}</div>
+              <div className="text-3xl font-bold text-destructive tracking-tight">{stats.rejected}</div>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-secondary/50 transition-colors">
+          <Card className="group border-2 hover:border-secondary/60 transition-all duration-300 hover:shadow-card bg-gradient-to-br from-card to-secondary-light/10">
             <CardContent className="p-6">
-              <div className="flex items-center justify-between mb-2">
-                <span className="text-sm text-muted-foreground">Accuracy</span>
-                <Camera className="w-4 h-4 text-secondary" />
+              <div className="flex items-center justify-between mb-3">
+                <span className="text-sm text-muted-foreground font-semibold uppercase tracking-wide">Accuracy</span>
+                <Camera className="w-5 h-5 text-secondary group-hover:scale-110 transition-transform" />
               </div>
-              <div className="text-2xl font-bold text-secondary">{stats.accuracy}%</div>
+              <div className="text-3xl font-bold text-secondary tracking-tight">{stats.accuracy}%</div>
             </CardContent>
           </Card>
         </div>
