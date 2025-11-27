@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
-import { Leaf, Camera, Gauge, Wifi, Shield, TrendingDown } from "lucide-react";
+import { Leaf, Camera, Gauge, Wifi, Shield, TrendingDown, CheckCircle2 } from "lucide-react";
 
 const Index = () => {
   return (
@@ -24,115 +24,127 @@ const Index = () => {
       </nav>
 
       {/* Hero Section */}
-      <section className="container mx-auto px-4 py-20 animate-fade-in">
-        <div className="max-w-4xl mx-auto text-center space-y-6">
-          <div className="inline-block px-4 py-2 bg-primary/10 text-primary rounded-full text-sm font-medium mb-4">
+      <section className="container mx-auto px-4 pt-16 pb-24 relative animate-fade-in">
+        <div className="absolute inset-0 gradient-mesh opacity-50 pointer-events-none" />
+        <div className="max-w-5xl mx-auto text-center space-y-8 relative">
+          <div className="inline-flex items-center gap-2 px-5 py-2.5 bg-primary-light border border-primary/20 text-primary rounded-full text-sm font-semibold mb-4 shadow-card animate-float">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
             A.G.R.O - AI-Powered Agricultural Innovation
           </div>
-          <h1 className="text-5xl md:text-6xl font-bold leading-tight">
+          <h1 className="text-5xl md:text-7xl font-bold leading-[1.1] tracking-tight">
             Dual-Sensor Spoilage Detection,{" "}
-            <span className="gradient-primary bg-clip-text text-transparent">
+            <span className="text-gradient">
               Automated Sorting
             </span>
           </h1>
-          <p className="text-xl text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-xl md:text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed font-light">
             Revolutionary AI-powered system combining vision detection with gas sensors
             to identify produce spoilage before it's visible. Preserve freshness, reduce waste.
           </p>
-          <div className="flex flex-wrap gap-4 justify-center pt-6">
+          <div className="flex flex-wrap gap-4 justify-center pt-8">
             <Link to="/register">
-              <Button size="lg" className="gradient-primary text-white shadow-glow">
+              <Button size="lg" className="gradient-primary text-white shadow-glow hover:shadow-glow hover:scale-105 transition-all duration-300 h-12 px-8 text-base font-semibold">
                 Get Started Free
               </Button>
             </Link>
             <Link to="/dashboard">
-              <Button size="lg" variant="outline">
+              <Button size="lg" variant="outline" className="h-12 px-8 text-base font-semibold border-2 hover:bg-muted/50 hover:scale-105 transition-all duration-300">
                 View Demo
               </Button>
             </Link>
+          </div>
+          <div className="flex items-center justify-center gap-8 pt-8 text-sm text-muted-foreground">
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success" />
+              <span>No credit card required</span>
+            </div>
+            <div className="flex items-center gap-2">
+              <CheckCircle2 className="w-4 h-4 text-success" />
+              <span>Free 30-day trial</span>
+            </div>
           </div>
         </div>
       </section>
 
       {/* Features Grid */}
-      <section className="container mx-auto px-4 py-20">
-        <div className="text-center mb-12 animate-slide-up">
-          <h2 className="text-3xl md:text-4xl font-bold mb-4">
+      <section className="container mx-auto px-4 py-24">
+        <div className="text-center mb-16 animate-slide-up space-y-4">
+          <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
             Why Fresh Guard AI?
           </h2>
-          <p className="text-muted-foreground max-w-2xl mx-auto">
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto font-light">
             Cutting-edge technology designed specifically for small-scale farmers and FPOs
           </p>
         </div>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 animate-scale-in">
-          <Card className="border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                <Camera className="w-6 h-6 text-primary" />
+          <Card className="group border-2 hover:border-primary/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-primary-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                <Camera className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">AI Vision Detection</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">AI Vision Detection</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Surface-level spoilage detection using advanced computer vision trained on Indian crops
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-secondary/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center">
-                <Gauge className="w-6 h-6 text-secondary" />
+          <Card className="group border-2 hover:border-secondary/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-secondary-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:scale-110 transition-all duration-300">
+                <Gauge className="w-7 h-7 text-secondary group-hover:text-secondary-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">Gas Sensor Array</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">Gas Sensor Array</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Detects H₂S, VOCs, and ethylene to identify internal rot before visible signs
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-accent/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-accent/10 flex items-center justify-center">
-                <Wifi className="w-6 h-6 text-accent" />
+          <Card className="group border-2 hover:border-accent/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-accent-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-accent/10 flex items-center justify-center group-hover:bg-accent group-hover:scale-110 transition-all duration-300">
+                <Wifi className="w-7 h-7 text-accent group-hover:text-accent-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">IoT Real-Time Alerts</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">IoT Real-Time Alerts</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Instant notifications on quality, temperature, and humidity via mobile app
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-success/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-success/10 flex items-center justify-center">
-                <Shield className="w-6 h-6 text-success" />
+          <Card className="group border-2 hover:border-success/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-success-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-success/10 flex items-center justify-center group-hover:bg-success group-hover:scale-110 transition-all duration-300">
+                <Shield className="w-7 h-7 text-success group-hover:text-success-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">UV-C Sterilization</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">UV-C Sterilization</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Active preservation system extends shelf life by up to 3 days
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-primary/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
-                <TrendingDown className="w-6 h-6 text-primary" />
+          <Card className="group border-2 hover:border-primary/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-primary-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-primary/10 flex items-center justify-center group-hover:bg-primary group-hover:scale-110 transition-all duration-300">
+                <TrendingDown className="w-7 h-7 text-primary group-hover:text-primary-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">Cost-Effective</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">Cost-Effective</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Affordable at ₹8,000–10,000, solar compatible, and DIY-repairable
               </p>
             </CardContent>
           </Card>
 
-          <Card className="border-2 hover:border-secondary/50 transition-all duration-300 hover:shadow-glow">
-            <CardContent className="p-6 space-y-4">
-              <div className="w-12 h-12 rounded-lg bg-secondary/10 flex items-center justify-center">
-                <Leaf className="w-6 h-6 text-secondary" />
+          <Card className="group border-2 hover:border-secondary/60 transition-all duration-500 hover:shadow-elevated hover:-translate-y-1 bg-gradient-to-br from-card to-secondary-light/10">
+            <CardContent className="p-8 space-y-4">
+              <div className="w-14 h-14 rounded-xl bg-secondary/10 flex items-center justify-center group-hover:bg-secondary group-hover:scale-110 transition-all duration-300">
+                <Leaf className="w-7 h-7 text-secondary group-hover:text-secondary-foreground transition-colors" />
               </div>
-              <h3 className="text-xl font-semibold">Sustainable</h3>
-              <p className="text-muted-foreground">
+              <h3 className="text-xl font-bold">Sustainable</h3>
+              <p className="text-muted-foreground leading-relaxed">
                 Spoiled produce collected for compost, bio-energy, or value-added products
               </p>
             </CardContent>
@@ -141,21 +153,22 @@ const Index = () => {
       </section>
 
       {/* Stats Section */}
-      <section className="container mx-auto px-4 py-20">
-        <Card className="gradient-hero text-white">
-          <CardContent className="p-12">
-            <div className="grid md:grid-cols-3 gap-8 text-center">
-              <div className="space-y-2">
-                <div className="text-4xl md:text-5xl font-bold">&gt;90%</div>
-                <div className="text-white/90">Detection Accuracy</div>
+      <section className="container mx-auto px-4 py-24">
+        <Card className="gradient-hero text-white border-0 shadow-elevated overflow-hidden relative">
+          <div className="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAwIiBoZWlnaHQ9IjIwMCIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48ZGVmcz48cGF0dGVybiBpZD0iZ3JpZCIgd2lkdGg9IjQwIiBoZWlnaHQ9IjQwIiBwYXR0ZXJuVW5pdHM9InVzZXJTcGFjZU9uVXNlIj48cGF0aCBkPSJNIDQwIDAgTCAwIDAgMCA0MCIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJ3aGl0ZSIgc3Ryb2tlLW9wYWNpdHk9IjAuMSIgc3Ryb2tlLXdpZHRoPSIxIi8+PC9wYXR0ZXJuPjwvZGVmcz48cmVjdCB3aWR0aD0iMTAwJSIgaGVpZ2h0PSIxMDAlIiBmaWxsPSJ1cmwoI2dyaWQpIi8+PC9zdmc+')] opacity-20" />
+          <CardContent className="p-16 relative">
+            <div className="grid md:grid-cols-3 gap-12 text-center">
+              <div className="space-y-3 animate-fade-in">
+                <div className="text-5xl md:text-6xl font-bold tracking-tight">&gt;90%</div>
+                <div className="text-white/80 text-lg font-medium">Detection Accuracy</div>
               </div>
-              <div className="space-y-2">
-                <div className="text-4xl md:text-5xl font-bold">3 Days</div>
-                <div className="text-white/90">Extended Shelf Life</div>
+              <div className="space-y-3 animate-fade-in" style={{ animationDelay: "0.1s" }}>
+                <div className="text-5xl md:text-6xl font-bold tracking-tight">3 Days</div>
+                <div className="text-white/80 text-lg font-medium">Extended Shelf Life</div>
               </div>
-              <div className="space-y-2">
-                <div className="text-4xl md:text-5xl font-bold">₹8-10K</div>
-                <div className="text-white/90">Affordable Pricing</div>
+              <div className="space-y-3 animate-fade-in" style={{ animationDelay: "0.2s" }}>
+                <div className="text-5xl md:text-6xl font-bold tracking-tight">₹8-10K</div>
+                <div className="text-white/80 text-lg font-medium">Affordable Pricing</div>
               </div>
             </div>
           </CardContent>
@@ -163,17 +176,17 @@ const Index = () => {
       </section>
 
       {/* CTA Section */}
-      <section className="container mx-auto px-4 py-20">
-        <Card className="border-2 border-primary/20">
-          <CardContent className="p-12 text-center space-y-6">
-            <h2 className="text-3xl md:text-4xl font-bold">
+      <section className="container mx-auto px-4 py-24">
+        <Card className="border-2 border-primary/30 shadow-elevated bg-gradient-to-br from-card to-primary-light/20">
+          <CardContent className="p-16 text-center space-y-8">
+            <h2 className="text-4xl md:text-5xl font-bold tracking-tight">
               Ready to Reduce Waste & Increase Profits?
             </h2>
-            <p className="text-muted-foreground max-w-2xl mx-auto">
+            <p className="text-lg text-muted-foreground max-w-2xl mx-auto leading-relaxed">
               Join farmers across India using Fresh Guard AI to preserve freshness and optimize sorting
             </p>
             <Link to="/register">
-              <Button size="lg" className="gradient-primary text-white shadow-glow">
+              <Button size="lg" className="gradient-primary text-white shadow-glow hover:shadow-glow hover:scale-105 transition-all duration-300 h-14 px-10 text-lg font-semibold">
                 Start Your Free Trial
               </Button>
             </Link>
