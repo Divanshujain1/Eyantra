@@ -2,8 +2,8 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
-All colors MUST be HSL.
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+   All colors MUST be HSL.
 */
 
 @layer base {
@@ -66,6 +66,10 @@ All colors MUST be HSL.
     --shadow-elevated: 0 8px 32px -8px hsl(215 25% 12% / 0.12);
 
     --radius: 0.875rem;
+
+    /* Optional: you can override this with a CSS variable for a display font */
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
   }
 
   .dark {
@@ -105,18 +109,28 @@ All colors MUST be HSL.
   }
 }
 
+/* Use CSS variables directly instead of relying on a generated utility class */
 @layer base {
+  /* Set a sensible default border color for all elements */
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
   }
 
   body {
-    @apply bg-background text-foreground font-sans antialiased;
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     font-feature-settings: "cv11", "ss01";
   }
 
+  /* Headings use the display font stack variable */
   h1, h2, h3, h4, h5, h6 {
-    @apply font-display;
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: hsl(var(--foreground));
   }
 }
 
@@ -157,7 +171,9 @@ All colors MUST be HSL.
   }
 
   .text-gradient {
-    @apply bg-clip-text text-transparent;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
     background-image: var(--gradient-primary);
   }
 
