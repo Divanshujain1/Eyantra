@@ -1,8 +1,33 @@
-# Ignore virtual environment
-venv/
-
-# Ignore dataset
-data/
-
-# Ignore python cache
+# Python
 __pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pdb
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Virtual environment
+venv/
+env/
+ENV/
+
+# IDE / Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Data & models
+data/
+image_model.pth
+fruit_log.csv
+
+# Logs
+*.log
