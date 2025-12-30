@@ -34,7 +34,7 @@ model.fc = torch.nn.Sequential(
     torch.nn.Linear(256, num_classes)
 )
 
-model.load_state_dict(torch.load(MODEL_FILE, map_location=device))
+model.load_state_dict(torch.load(MODEL_FILE, map_location=device, Weights_only=False))
 model.to(device)
 model.eval()
 print("Model loaded successfully")
