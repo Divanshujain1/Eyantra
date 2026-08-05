@@ -1,0 +1,241 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here.
+   All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 215 25% 12%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 25% 12%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 25% 12%;
+
+    --primary: 142 76% 42%;
+    --primary-foreground: 0 0% 100%;
+    --primary-light: 142 76% 92%;
+
+    --secondary: 195 95% 52%;
+    --secondary-foreground: 0 0% 100%;
+    --secondary-light: 195 95% 92%;
+
+    --muted: 210 40% 97%;
+    --muted-foreground: 215 16% 48%;
+
+    --accent: 32 98% 56%;
+    --accent-foreground: 0 0% 100%;
+    --accent-light: 32 98% 92%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 214 32% 92%;
+    --input: 214 32% 94%;
+    --ring: 142 76% 42%;
+
+    --success: 142 80% 38%;
+    --success-foreground: 0 0% 100%;
+    --success-light: 142 80% 92%;
+
+    --warning: 32 98% 56%;
+    --warning-foreground: 0 0% 100%;
+    --warning-light: 32 98% 92%;
+
+    --chart-1: 142 76% 42%;
+    --chart-2: 195 95% 52%;
+    --chart-3: 32 98% 56%;
+    --chart-4: 271 91% 65%;
+    --chart-5: 142 80% 38%;
+
+    --gradient-primary: linear-gradient(135deg, hsl(142 76% 42%) 0%, hsl(142 80% 35%) 100%);
+    --gradient-secondary: linear-gradient(135deg, hsl(195 95% 52%) 0%, hsl(195 95% 42%) 100%);
+    --gradient-hero: linear-gradient(135deg, hsl(142 76% 42%) 0%, hsl(195 95% 52%) 50%, hsl(142 80% 38%) 100%);
+    --gradient-card: linear-gradient(145deg, hsl(0 0% 100% / 0.95) 0%, hsl(0 0% 100% / 0.85) 100%);
+    --gradient-mesh: radial-gradient(at 0% 0%, hsl(142 76% 92% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 100% 0%, hsl(195 95% 92% / 0.3) 0px, transparent 50%),
+                     radial-gradient(at 100% 100%, hsl(142 76% 92% / 0.2) 0px, transparent 50%);
+
+    --shadow-glow: 0 12px 48px -12px hsl(142 76% 42% / 0.35);
+    --shadow-card: 0 2px 24px -4px hsl(215 25% 12% / 0.06);
+    --shadow-elevated: 0 8px 32px -8px hsl(215 25% 12% / 0.12);
+
+    --radius: 0.875rem;
+
+    /* Optional: you can override this with a CSS variable for a display font */
+    --font-display: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  }
+
+  .dark {
+    --background: 215 28% 12%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 28% 15%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 28% 15%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 142 70% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 195 85% 50%;
+    --secondary-foreground: 0 0% 100%;
+
+    --muted: 215 28% 20%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 32 95% 55%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 215 28% 20%;
+    --input: 215 28% 20%;
+    --ring: 142 70% 45%;
+
+    --success: 142 76% 36%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 55%;
+    --warning-foreground: 0 0% 100%;
+  }
+}
+
+/* Use CSS variables directly instead of relying on a generated utility class */
+@layer base {
+  /* Set a sensible default border color for all elements */
+  * {
+    border-color: hsl(var(--border));
+    box-sizing: border-box;
+  }
+
+  body {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  /* Headings use the display font stack variable */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    color: hsl(var(--foreground));
+  }
+}
+
+@layer utilities {
+  .animate-fade-in {
+    animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-slide-up {
+    animation: slide-up 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-scale-in {
+    animation: scale-in 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+
+  .glass-effect {
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(16px) saturate(180%);
+    -webkit-backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
+
+  .gradient-primary {
+    background: var(--gradient-primary);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .gradient-mesh {
+    background: var(--gradient-mesh);
+  }
+
+  .text-gradient {
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    background-image: var(--gradient-primary);
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes slide-up {
+    from {
+      opacity: 0;
+      transform: translateY(48px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes scale-in {
+    from {
+      opacity: 0;
+      transform: scale(0.92);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @keyframes float {
+    0%, 100% {
+      transform: translateY(0px);
+    }
+    50% {
+      transform: translateY(-12px);
+    }
+  }
+
+  @keyframes shimmer {
+    0% {
+      background-position: -1000px 0;
+    }
+    100% {
+      background-position: 1000px 0;
+    }
+  }
+
+  .shimmer {
+    animation: shimmer 3s infinite linear;
+    background: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(255, 255, 255, 0.3) 50%,
+      transparent 100%
+    );
+    background-size: 1000px 100%;
+  }
+}

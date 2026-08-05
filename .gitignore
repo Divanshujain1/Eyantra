@@ -31,3 +31,5 @@ fruit_log.csv
 
 # Logs
 *.log
+*.tar
+*.pth

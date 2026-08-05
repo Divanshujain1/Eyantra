@@ -1,0 +1,9 @@
+opencv-python-headless
+numpy
+python-socketio
+requests
+torch
+torchvision
+smbus2
+RPLCD
+bme680

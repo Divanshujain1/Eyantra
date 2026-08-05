@@ -1,0 +1,10 @@
+torch
+torchvision
+numpy
+smbus2
+RPLCD
+bme680
+RPi.GPIO
+Pillow
+python-socketio[client]
+websocket-client

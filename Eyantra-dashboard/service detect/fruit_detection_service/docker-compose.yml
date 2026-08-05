@@ -1,0 +1,18 @@
+version: '3.8'
+
+services:
+  fruit-detection:
+    build: .
+    image: fruit-detector:latest # Use the image loaded from tar
+    container_name: fruit_detector
+
+    privileged: true # Required for USB camera access
+    devices:
+      - "/dev/video0:/dev/video0" # Usually camera #0
+      - "/dev/video1:/dev/video1" # Usually camera #1 (if any)
+      - "/dev/i2c-1:/dev/i2c-1"   # For BME688 and LCD
+    environment:
+      - BACKEND_URL=http://192.168.137.128:4000
+    command: ["python", "app/cuu.py"]
+    restart: always
+    network_mode: "host" # Allows container to access host network directly (good for testing)

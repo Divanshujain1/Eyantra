@@ -1,0 +1,11 @@
+services:
+  cuu-detector:
+    image: cuu-detector:latest
+    container_name: cuu_test_container
+    privileged: true # Required for USB camera access mapping
+    devices:
+      - "/dev/video0:/dev/video0" # Logitech Logitech Primary Camera
+      - "/dev/video1:/dev/video1" # Fallback if Pi indexes differently
+      - "/dev/i2c-1:/dev/i2c-1"   # For BME688 and LCD
+    restart: always
+    network_mode: "host" 
